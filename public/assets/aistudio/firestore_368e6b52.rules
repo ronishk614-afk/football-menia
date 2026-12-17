@@ -1,0 +1,166 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId && request.auth.token.email_verified == true;
+    }
+
+    function isValidLineup(lineup) {
+      return lineup is list && lineup.size() <= 11 && (lineup.size() == 0 || (lineup[0] is string && lineup[0].size() <= 80));
+    }
+
+    function isValidMatchHistory(hist) {
+      return hist is list && hist.size() <= 30 && (hist.size() == 0 || hist[0] is map);
+    }
+
+    function isValidStats(stats) {
+      return stats is map
+        && stats.keys().hasAll([
+          'bestGuessScore', 'guessGamesPlayed', 'totalPoints', 'gamesPlayed',
+          'gamesWon', 'auctionWins', 'auctionPlayed', 'tttWins', 'tttPlayed',
+          'bestTeamPower', 'packsOpened', 'bestStreak'
+        ])
+        && stats.keys().hasOnly([
+          'bestGuessScore', 'guessGamesPlayed', 'totalPoints', 'gamesPlayed',
+          'gamesWon', 'auctionWins', 'auctionPlayed', 'tttWins', 'tttPlayed',
+          'bestTeamPower', 'packsOpened', 'bestStreak'
+        ])
+        && stats.bestGuessScore is number && stats.bestGuessScore >= 0 && stats.bestGuessScore <= 1000000
+        && stats.guessGamesPlayed is int && stats.guessGamesPlayed >= 0 && stats.guessGamesPlayed <= 100000
+        && stats.totalPoints is number && stats.totalPoints >= 0 && stats.totalPoints <= 10000000
+        && stats.gamesPlayed is int && stats.gamesPlayed >= 0 && stats.gamesPlayed <= 100000
+        && stats.gamesWon is int && stats.gamesWon >= 0 && stats.gamesWon <= 100000
+        && stats.auctionWins is int && stats.auctionWins >= 0 && stats.auctionWins <= 100000
+        && stats.auctionPlayed is int && stats.auctionPlayed >= 0 && stats.auctionPlayed <= 100000
+        && stats.tttWins is int && stats.tttWins >= 0 && stats.tttWins <= 100000
+        && stats.tttPlayed is int && stats.tttPlayed >= 0 && stats.tttPlayed <= 100000
+        && stats.bestTeamPower is number && stats.bestTeamPower >= 0 && stats.bestTeamPower <= 100
+        && stats.packsOpened is int && stats.packsOpened >= 0 && stats.packsOpened <= 100000
+        && stats.bestStreak is int && stats.bestStreak >= 0 && stats.bestStreak <= 10000;
+    }
+
+    function isValidUserSave(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'username', 'avatar', 'coins', 'inventory', 'lineup',
+          'stats', 'achievements', 'dailyRewardLastDate', 'dailyChallenges',
+          'matchHistory', 'muted', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'username', 'avatar', 'coins', 'inventory', 'lineup',
+          'stats', 'achievements', 'dailyRewardLastDate', 'dailyChallenges',
+          'matchHistory', 'muted', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId == userId
+        && data.username is string && data.username.size() >= 1 && data.username.size() <= 20
+        && data.avatar is string && data.avatar.size() >= 1 && data.avatar.size() <= 16
+        && data.coins is int && data.coins >= 0 && data.coins <= 100000000
+        && data.inventory is map && data.inventory.size() <= 220
+        && isValidLineup(data.lineup)
+        && isValidStats(data.stats)
+        && data.achievements is map && data.achievements.size() <= 30
+        && data.dailyRewardLastDate is string && data.dailyRewardLastDate.size() <= 40
+        && data.dailyChallenges is map && data.dailyChallenges.size() <= 10
+        && isValidMatchHistory(data.matchHistory)
+        && data.muted is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLeaderboardEntry(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'username', 'avatar', 'points', 'bestGuessScore',
+          'tttWins', 'auctionWins', 'bestPower', 'gamesPlayed', 'winPct',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'username', 'avatar', 'points', 'bestGuessScore',
+          'tttWins', 'auctionWins', 'bestPower', 'gamesPlayed', 'winPct',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId == userId
+        && data.username is string && data.username.size() >= 1 && data.username.size() <= 20
+        && data.avatar is string && data.avatar.size() >= 1 && data.avatar.size() <= 16
+        && data.points is number && data.points >= 0 && data.points <= 10000000
+        && data.bestGuessScore is number && data.bestGuessScore >= 0 && data.bestGuessScore <= 1000000
+        && data.tttWins is int && data.tttWins >= 0 && data.tttWins <= 100000
+        && data.auctionWins is int && data.auctionWins >= 0 && data.auctionWins <= 100000
+        && data.bestPower is number && data.bestPower >= 0 && data.bestPower <= 100
+        && data.gamesPlayed is int && data.gamesPlayed >= 0 && data.gamesPlayed <= 100000
+        && data.winPct is number && data.winPct >= 0 && data.winPct <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Startup connection check path
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    // Owner-only private game saves
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserSave(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserSave(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'username', 'avatar', 'coins', 'inventory', 'lineup',
+          'stats', 'achievements', 'dailyRewardLastDate', 'dailyChallenges',
+          'matchHistory', 'muted', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isVerifiedOwner(userId);
+    }
+
+    // Public zero-PII leaderboard entries
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId) && isSignedIn();
+      allow list: if isSignedIn() && resource.data.points is number;
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidLeaderboardEntry(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidLeaderboardEntry(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'username', 'avatar', 'points', 'bestGuessScore',
+          'tttWins', 'auctionWins', 'bestPower', 'gamesPlayed',
+          'winPct', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isVerifiedOwner(userId);
+    }
+  }
+}

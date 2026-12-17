@@ -1,0 +1,576 @@
+@import "tailwindcss";
+
+:root {
+  --bg-stadium: #070b14;
+  --bg-card: #0e1626;
+  --bg-elevated: #141f35;
+  --pitch-green: #10b981;
+  --pitch-bright: #34d399;
+  --trophy-gold: #f59e0b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-stadium);
+  color: var(--text-main);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(245, 158, 11, 0.08), transparent 65%),
+    linear-gradient(180deg, #070b14 0%, #090f1d 100%);
+  pointer-events: none;
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact & Featured Collectible Crest-Shield Cards */
+.cards-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 480px) {
+  .cards-grid-compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  .cards-grid-compact {
+    grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+    gap: 14px;
+  }
+}
+
+.fut-card {
+  position: relative;
+  padding: 2px;
+  clip-path: polygon(
+    12px 0%,
+    calc(100% - 12px) 0%,
+    100% 12px,
+    100% calc(100% - 18px),
+    50% 100%,
+    0% calc(100% - 18px),
+    0% 12px
+  );
+  background: linear-gradient(155deg, #64748b, #1e293b 50%, #475569);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease;
+  cursor: pointer;
+  user-select: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.48));
+}
+
+.fut-card:hover {
+  transform: translateY(-3px) scale(1.015);
+}
+
+.fut-card-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 14px;
+  gap: 5px;
+  overflow: hidden;
+  clip-path: polygon(
+    11px 0%,
+    calc(100% - 11px) 0%,
+    100% 11px,
+    100% calc(100% - 17px),
+    50% 100%,
+    0% calc(100% - 17px),
+    0% 11px
+  );
+  background: radial-gradient(circle at 65% 22%, rgba(255, 255, 255, 0.08) 0%, transparent 56%),
+    linear-gradient(170deg, #1b2436 0%, #0b1220 70%, #090e1a 100%);
+}
+
+.fut-card-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.fut-card-shell > *:not(.fut-card-fx) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Rarity Material Metals & Stadium Floodlights */
+.fut-card.rarity-Common {
+  background: linear-gradient(150deg, #94a3b8 0%, #334155 48%, #64748b 100%);
+}
+.fut-card.rarity-Common .fut-card-shell {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0 4px, transparent 4px 10px),
+    linear-gradient(165deg, #2b3648 0%, #161e2c 68%, #0e1420 100%);
+}
+
+.fut-card.rarity-Rare {
+  background: linear-gradient(145deg, #7dd3fc 0%, #0284c7 45%, #38bdf8 100%);
+  filter: drop-shadow(0 8px 18px rgba(14, 165, 233, 0.25));
+}
+.fut-card.rarity-Rare .fut-card-shell {
+  background:
+    radial-gradient(ellipse at 72% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 55%),
+    repeating-linear-gradient(-45deg, rgba(125, 211, 252, 0.04) 0 6px, transparent 6px 14px),
+    linear-gradient(168deg, #0c3556 0%, #07192d 72%, #051120 100%);
+}
+
+.fut-card.rarity-Epic {
+  background: linear-gradient(145deg, #e9d5ff 0%, #9333ea 45%, #c084fc 100%);
+  filter: drop-shadow(0 8px 20px rgba(168, 85, 247, 0.34));
+}
+.fut-card.rarity-Epic .fut-card-shell {
+  background:
+    radial-gradient(circle at 68% 16%, rgba(216, 180, 254, 0.34) 0%, transparent 54%),
+    repeating-linear-gradient(135deg, rgba(192, 132, 252, 0.06) 0 3px, transparent 3px 12px),
+    linear-gradient(168deg, #3c1766 0%, #190932 72%, #110622 100%);
+}
+.fut-card.rarity-Epic .fut-card-fx::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background: linear-gradient(112deg, transparent 36%, rgba(233, 213, 255, 0.24) 50%, transparent 64%);
+  animation: foilSweep 4.4s ease-in-out infinite;
+}
+
+.fut-card.rarity-Legendary {
+  background: linear-gradient(145deg, #fef08a 0%, #d97706 42%, #fbbf24 72%, #b45309 100%);
+  filter: drop-shadow(0 10px 22px rgba(245, 158, 11, 0.42));
+}
+.fut-card.rarity-Legendary .fut-card-shell {
+  background:
+    radial-gradient(circle at 68% 20%, rgba(254, 240, 138, 0.36) 0%, transparent 52%),
+    linear-gradient(165deg, #5d3806 0%, #241403 65%, #170d02 100%);
+}
+.fut-card.rarity-Legendary .fut-card-fx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(125deg, rgba(251, 191, 36, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 22% 14%, rgba(254, 249, 195, 0.35) 0%, transparent 22%);
+}
+.fut-card.rarity-Legendary .fut-card-fx::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(254, 240, 138, 0.34) 47%,
+    rgba(255, 255, 255, 0.44) 50%,
+    rgba(251, 191, 36, 0.24) 54%,
+    transparent 66%
+  );
+  animation: foilSweep 3.2s ease-in-out infinite;
+}
+
+.fut-card.rarity-Icon {
+  background: linear-gradient(145deg, #ffffff 0%, #fde047 36%, #ca8a04 68%, #fef9c3 100%);
+  filter: drop-shadow(0 12px 26px rgba(250, 204, 21, 0.48));
+}
+.fut-card.rarity-Icon .fut-card-shell {
+  background:
+    radial-gradient(circle at 65% 20%, rgba(255, 255, 255, 0.34) 0%, rgba(253, 224, 71, 0.14) 38%, transparent 66%),
+    repeating-linear-gradient(45deg, rgba(254, 249, 195, 0.05) 0 2px, transparent 2px 10px),
+    linear-gradient(168deg, #4b3915 0%, #201706 66%, #140e04 100%);
+}
+.fut-card.rarity-Icon .fut-card-fx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(255, 255, 255, 0.38) 0%, transparent 34%),
+    radial-gradient(circle at 85% 78%, rgba(253, 224, 71, 0.28) 0%, transparent 28%);
+}
+.fut-card.rarity-Icon .fut-card-fx::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 49%,
+    rgba(254, 240, 138, 0.42) 52%,
+    transparent 68%
+  );
+  animation: foilSweep 2.8s ease-in-out infinite;
+}
+
+@keyframes foilSweep {
+  0%, 15% {
+    transform: translateX(-65%) translateY(-10%);
+  }
+  55%, 100% {
+    transform: translateX(65%) translateY(10%);
+  }
+}
+
+.fut-card.in-lineup {
+  background: linear-gradient(145deg, #34d399 0%, #059669 50%, #10b981 100%);
+}
+
+/* Pack Stacked Reveal Card Animations */
+.pack-stack-card {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, filter 0.2s ease;
+  will-change: transform, opacity;
+}
+
+.pack-stack-exit {
+  transform: translateX(-118%) rotate(-10deg) scale(0.94) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fut-card.rarity-Epic .fut-card-fx::after,
+  .fut-card.rarity-Legendary .fut-card-fx::after,
+  .fut-card.rarity-Icon .fut-card-fx::after {
+    animation: none;
+  }
+}
+
+.fut-card-hero {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 5px;
+  align-items: stretch;
+}
+
+.fut-telemetry-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  padding-top: 2px;
+}
+
+.fut-ovr {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.38rem;
+  line-height: 0.9;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.fut-pos {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: rgba(254, 240, 138, 0.92);
+}
+
+.fut-rail-divider {
+  width: 22px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.24);
+  margin: 1px 0;
+}
+
+.fut-portrait-wrap {
+  position: relative;
+  width: 100%;
+  height: 102px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.35));
+}
+
+@media (min-width: 768px) {
+  .fut-portrait-wrap {
+    height: 112px;
+  }
+}
+
+.fut-portrait-wrap::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 28%;
+  background: linear-gradient(to top, rgba(7, 11, 20, 0.85), transparent);
+  pointer-events: none;
+}
+
+.fut-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  display: block;
+}
+
+.fut-nameplate {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.34);
+  padding: 3px 4px;
+  text-align: center;
+}
+
+.fut-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.92rem;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fut-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+  padding: 1px 2px;
+}
+
+.fut-stat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+}
+
+.fut-stat-lbl {
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(203, 213, 225, 0.72);
+}
+
+.fut-stat-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+}
+
+.fut-footer-crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: rgba(226, 232, 240, 0.78);
+  padding-top: 1px;
+}
+
+/* Pack Styles (Compact for Mobile) */
+.pack-card {
+  position: relative;
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.pack-standard {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+}
+
+.pack-premium {
+  background: linear-gradient(145deg, #0c4a6e, #082f49);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.pack-rare {
+  background: linear-gradient(145deg, #4c1d95, #1e1b4b);
+  border-color: rgba(167, 139, 250, 0.5);
+}
+
+.pack-legendary {
+  background: linear-gradient(145deg, #78350f, #271203);
+  border-color: rgba(251, 191, 36, 0.6);
+}
+
+.pack-icon {
+  background: linear-gradient(145deg, #713f12, #1c1205);
+  border-color: rgba(253, 224, 71, 0.72);
+}
+
+/* Visor Stage (Eyes & Hair Games) - Tight Eye-Only & Hair-Only Framing */
+.visor-stage {
+  position: relative;
+  width: 260px;
+  height: 64px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1.5px solid rgba(52, 211, 153, 0.5);
+  background: radial-gradient(circle at center, #111c2e 0%, #070b14 100%);
+}
+
+.visor-stage-hair {
+  width: 188px;
+  height: 58px;
+}
+
+.visor-stage-revealed {
+  width: 260px;
+  height: 290px;
+  border-color: rgba(251, 191, 36, 0.6);
+}
+
+@media (min-width: 480px) {
+  .visor-stage {
+    width: 280px;
+    height: 68px;
+  }
+
+  .visor-stage-hair {
+    width: 208px;
+    height: 64px;
+  }
+
+  .visor-stage-revealed {
+    width: 290px;
+    height: 325px;
+  }
+}
+
+.visor-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  transform-origin: 0 0;
+  user-select: none;
+  pointer-events: none;
+  transition: transform 0.25s ease;
+}
+
+.visor-eye-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Mobile Tic-Tac-Toe Grid */
+.ttt-grid-shell {
+  display: grid;
+  grid-template-columns: 64px repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+@media (min-width: 480px) {
+  .ttt-grid-shell {
+    grid-template-columns: 84px repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+}
+
+.ttt-header-cell {
+  background: rgba(17, 25, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  padding: 4px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  min-height: 54px;
+}
+
+.ttt-cell-btn {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  min-height: 58px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.78);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  transition: border-color 0.15s ease, transform 0.12s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.ttt-cell-btn:hover:not(:disabled) {
+  border-color: rgba(52, 211, 153, 0.7);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.ttt-cell-p1 {
+  background: linear-gradient(155deg, rgba(16, 185, 129, 0.25), rgba(6, 78, 59, 0.45));
+  border-color: rgba(52, 211, 153, 0.8);
+}
+
+.ttt-cell-p2 {
+  background: linear-gradient(155deg, rgba(244, 63, 94, 0.25), rgba(136, 19, 55, 0.45));
+  border-color: rgba(251, 113, 133, 0.8);
+}
+
+.ttt-cell-win {
+  box-shadow: 0 0 0 2px #fbbf24, 0 0 16px rgba(251, 191, 36, 0.45);
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}

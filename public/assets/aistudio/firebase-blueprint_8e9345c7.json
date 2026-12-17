@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "UserSave": {
+      "title": "UserSave",
+      "description": "Private club save document for an authenticated Football Ultimate manager.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the club owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "description": "Display name chosen by the manager.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Selected emoji avatar.",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Current wallet coin balance."
+        },
+        "inventory": {
+          "type": "object",
+          "description": "Map of collected player names to card counts."
+        },
+        "lineup": {
+          "type": "array",
+          "description": "Ordered list of up to 11 player names in the Starting 11 lineup."
+        },
+        "stats": {
+          "type": "object",
+          "description": "Career statistics summary object."
+        },
+        "achievements": {
+          "type": "object",
+          "description": "Unlocked achievement flags keyed by achievement id."
+        },
+        "dailyRewardLastDate": {
+          "type": "string",
+          "description": "Date string of last daily coin claim.",
+          "maxLength": 40
+        },
+        "dailyChallenges": {
+          "type": "object",
+          "description": "Daily challenge task and claim states."
+        },
+        "matchHistory": {
+          "type": "array",
+          "description": "Recent match history records (max 30)."
+        },
+        "muted": {
+          "type": "boolean",
+          "description": "Sound effects mute preference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "username",
+        "avatar",
+        "coins",
+        "inventory",
+        "lineup",
+        "stats",
+        "achievements",
+        "dailyRewardLastDate",
+        "dailyChallenges",
+        "matchHistory",
+        "muted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly ranked manager scorecard containing zero PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the manager.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "description": "Manager display name.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Selected emoji avatar.",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "points": {
+          "type": "number",
+          "description": "Total career points."
+        },
+        "bestGuessScore": {
+          "type": "number",
+          "description": "Best Guess the Player score."
+        },
+        "tttWins": {
+          "type": "integer",
+          "description": "Total Football Tic-Tac-Toe wins."
+        },
+        "auctionWins": {
+          "type": "integer",
+          "description": "Total Bidding Auction wins."
+        },
+        "bestPower": {
+          "type": "number",
+          "description": "Best Starting 11 average power."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total matches played."
+        },
+        "winPct": {
+          "type": "number",
+          "description": "Win percentage (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "username",
+        "avatar",
+        "points",
+        "bestGuessScore",
+        "tttWins",
+        "auctionWins",
+        "bestPower",
+        "gamesPlayed",
+        "winPct",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserSave"
+      },
+      "description": "Owner-only cloud save storing coins, inventory, Starting 11 lineup, stats, and match history."
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Public leaderboard entries containing only display handle, avatar, and game scores."
+    }
+  }
+}

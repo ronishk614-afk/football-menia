@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football Ultimate — Complete Gaming Hub</title>
+  <meta name="description" content="Football Ultimate gaming hub: collect player cards, open packs, build your Starting 11, compete in bidding auctions, play Football Tic-Tac-Toe, and test your knowledge across 8 mini-games." />
+  <meta property="og:title" content="Football Ultimate — Complete Gaming Hub" />
+  <meta property="og:description" content="Collectible football cards, pack openings, bidding auctions, Football Tic-Tac-Toe, and player guessing games." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Stadium Backdrop -->
+  <div class="stadium-backdrop" aria-hidden="true">
+    <div class="floodlight floodlight-left"></div>
+    <div class="floodlight floodlight-right"></div>
+    <svg class="pitch-lines" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" fill="none">
+      <rect x="48" y="48" width="1104" height="664" stroke="currentColor" stroke-width="1.5" />
+      <line x1="600" y1="48" x2="600" y2="712" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="600" cy="380" r="98" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="600" cy="380" r="4" fill="currentColor" />
+      <rect x="48" y="210" width="150" height="340" stroke="currentColor" stroke-width="1.5" />
+      <rect x="1002" y="210" width="150" height="340" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="top-bar">
+      <a href="#home" id="brandHomeLink" class="brand-mark">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.75" />
+          <path d="M12 7.2L15.8 10L14.3 14.5H9.7L8.2 10L12 7.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M12 2.5V7.2M15.8 10L20.8 8.4M14.3 14.5L17.4 19.6M9.7 14.5L6.6 19.6M8.2 10L3.2 8.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+        </svg>
+        <span>Football Ultimate</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-btn is-active" data-nav="home">Home</button>
+        <button type="button" class="nav-btn" data-nav="games">Games</button>
+        <button type="button" class="nav-btn" data-nav="packs">Packs</button>
+        <button type="button" class="nav-btn" data-nav="inventory">Inventory</button>
+        <button type="button" class="nav-btn" data-nav="auction">Auction</button>
+        <button type="button" class="nav-btn" data-nav="leaderboard">Leaderboard</button>
+        <button type="button" class="nav-btn" data-nav="profile">Profile</button>
+        <button type="button" class="nav-btn" data-nav="settings">Settings</button>
+      </nav>
+
+      <div class="header-wallet">
+        <button type="button" id="headerSoundBtn" class="icon-btn" aria-label="Toggle sound effects" title="Toggle sound">
+          <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="soundOffIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <div class="wallet-pill" title="Your coin balance">
+          <span class="coin-dot" aria-hidden="true">C</span>
+          <strong id="headerCoinsValue" class="tabular-nums">1,000</strong>
+        </div>
+        <button type="button" id="headerProfileBtn" class="header-user-btn" data-nav="profile" title="View profile">
+          <span id="headerAvatarBadge" class="mini-avatar">⚽</span>
+          <span id="headerUsername" class="header-username">Manager</span>
+        </button>
+        <button type="button" id="headerAuthBtn" class="secondary-btn auth-header-btn">Sign In</button>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         VIEW 1: HOME DASHBOARD
+         ================================================================ -->
+    <main id="view-home" class="page-view">
+      <section class="hero-dashboard">
+        <div class="hero-manager-block">
+          <div id="homeAvatarDisplay" class="hero-avatar">⚽</div>
+          <div class="hero-manager-info">
+            <span class="section-kicker">Club Dashboard</span>
+            <h1 class="hero-title">Welcome back, <span id="homeUsername">Manager</span></h1>
+            <p class="hero-subtitle">Collect all 163 players, build your Starting 11, win $50 transfer auctions, and climb the rankings.</p>
+          </div>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="kpi-box">
+            <span class="kpi-label">Wallet</span>
+            <strong id="homeCoinsValue" class="kpi-value accent tabular-nums">1,000</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Collected</span>
+            <strong id="homeCardsValue" class="kpi-value tabular-nums">5 / 163</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Team Power</span>
+            <strong id="homeTeamPowerValue" class="kpi-value tabular-nums">0.0</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Best Score</span>
+            <strong id="homeBestScoreValue" class="kpi-value tabular-nums">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daily Reward & Challenges Row -->
+      <section class="dashboard-two-col">
+        <div class="panel-card daily-reward-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Daily Login Reward</h2>
+              <p id="dailyRewardDesc" class="panel-desc">Claim +250 coins every day to open new player packs.</p>
+            </div>
+            <button type="button" id="claimDailyBtn" class="primary-action-btn">Claim +250 Coins</button>
+          </div>
+          <div class="daily-challenges-list" id="homeDailyChallenges"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Quick Launch</h2>
+              <p class="panel-desc">Jump straight into packs, your squad, or live competitions.</p>
+            </div>
+          </div>
+          <div class="quick-actions-grid">
+            <button type="button" class="quick-tile" data-nav="packs">
+              <strong>Open Packs</strong>
+              <span>5 pack tiers available</span>
+            </button>
+            <button type="button" class="quick-tile" data-nav="inventory">
+              <strong>Starting 11 Builder</strong>
+              <span>Manage squad &amp; power</span>
+            </button>
+            <button type="button" class="quick-tile" data-launch-game="auction">
+              <strong>Bidding Auction</strong>
+              <span>$50 budget · 5 rounds</span>
+            </button>
+            <button type="button" class="quick-tile" data-launch-game="tictactoe">
+              <strong>Football Tic-Tac-Toe</strong>
+              <span>3×3 club &amp; flag grid</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Games Selection -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Football Arena</h2>
+            <p class="panel-desc">Play any mode to earn coins, unlock achievements, and post leaderboard scores.</p>
+          </div>
+          <button type="button" class="secondary-btn" data-nav="games">View All Games →</button>
+        </div>
+        <div id="homeGamesGrid" class="games-cards-grid"></div>
+      </section>
+
+      <!-- Achievements & Leaderboard Preview -->
+      <section class="dashboard-two-col">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Recent Achievements</h2>
+              <p id="homeAchCount" class="panel-desc">0 / 10 badges unlocked</p>
+            </div>
+            <button type="button" class="text-link-btn" data-nav="profile">All Badges</button>
+          </div>
+          <div id="homeAchievementsList" class="compact-list"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Top Rankings</h2>
+              <p class="panel-desc">Overall points standings</p>
+            </div>
+            <button type="button" class="text-link-btn" data-nav="leaderboard">Full Table</button>
+          </div>
+          <div id="homeLeaderboardPreview" class="compact-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================
+         VIEW 2: GAMES HUB & PLAYABLE MINI-GAMES
+         ================================================================ -->
+    <section id="view-games" class="page-view hidden">
+      <!-- Games Menu -->
+      <div id="gamesMenuSection">
+        <div class="view-header-bar">
+          <div>
+            <h1 class="view-title">Football Games</h1>
+            <p class="view-subtitle">Select a mode to play and earn coins for your club.</p>
+          </div>
+          <button type="button" class="secondary-btn" data-nav="home">← Home</button>
+        </div>
+        <div id="allGamesGrid" class="games-cards-grid"></div>
+      </div>
+
+      <!-- Active Game Wrapper -->
+      <div id="activeGameContainer" class="hidden">
+        <div class="game-topbar">
+          <button type="button" id="backToGamesBtn" class="secondary-btn">← All Games</button>
+          <h2 id="activeGameTitle" class="active-game-heading">Game</h2>
+          <button type="button" class="secondary-btn" data-nav="home">Home</button>
+        </div>
+
+        <!-- GAME A: GUESS THE PLAYER (Preserved & Upgraded) -->
+        <div id="panel-guess-player" class="game-module hidden">
+          <div class="subgame-toolbar">
+            <div class="mode-tabs">
+              <button type="button" id="gtpPlayTab" class="nav-tab is-active">Play Match</button>
+              <button type="button" id="gtpBrowseTab" class="nav-tab">Browse Players <span id="gtpCountLabel">(163)</span></button>
+            </div>
+            <div class="subgame-controls">
+              <select id="gtpPoolModeSelect" class="round-select" aria-label="Player era filter">
+                <option value="all" selected>All Players</option>
+                <option value="stars">Current Stars</option>
+                <option value="icons">Icons Only</option>
+              </select>
+              <select id="gtpRoundCountSelect" class="round-select" aria-label="Rounds per game">
+                <option value="15">15 Rounds</option>
+                <option value="25" selected>25 Rounds</option>
+                <option value="40">40 Rounds</option>
+                <option value="all">Full Squad (163)</option>
+              </select>
+              <button type="button" id="gtpNewGameBtn" class="primary-action-btn">New Game</button>
+            </div>
+          </div>
+
+          <div id="gtpPlayArea">
+            <div class="hud-strip">
+              <div class="hud-cell"><span class="hud-label">Round</span><strong id="gtpRoundVal" class="hud-value tabular-nums">1 / 25</strong></div>
+              <div class="hud-cell"><span class="hud-label">Score</span><strong id="gtpScoreVal" class="hud-value accent tabular-nums">0</strong></div>
+              <div class="hud-cell"><span class="hud-label">Best</span><strong id="gtpBestVal" class="hud-value tabular-nums">0</strong></div>
+              <div class="hud-cell"><span class="hud-label">Streak</span><strong id="gtpStreakVal" class="hud-value tabular-nums">0</strong></div>
+              <div class="hud-cell"><span class="hud-label">Correct / Wrong</span><strong id="gtpRecordVal" class="hud-value tabular-nums">0 / 0</strong></div>
+              <div class="hud-cell"><span class="hud-label">Timer</span><strong id="gtpTimerVal" class="hud-value tabular-nums">30s</strong></div>
+            </div>
+
+            <div class="tracks-row">
+              <div class="track-group">
+                <div class="track-meta">
+                  <span>Round Progress</span>
+                  <span id="gtpPoolMeta" class="tabular-nums">163 unseen in pool</span>
+                </div>
+                <div class="progress-track"><div id="gtpProgressBar" class="progress-fill"></div></div>
+              </div>
+              <div class="track-group">
+                <div class="track-meta">
+                  <span>Shot Clock</span>
+                  <span id="gtpStatsMeta" class="tabular-nums">Attempts: 0 · Hints: 0 / 2</span>
+                </div>
+                <div class="progress-track"><div id="gtpTimerBar" class="progress-fill timer-fill"></div></div>
+              </div>
+            </div>
+
+            <div id="gtpStage" class="game-stage">
+              <div class="stage-layout">
+                <div class="portrait-column">
+                  <div id="gtpPortraitCard" class="portrait-card is-hidden">
+                    <div id="gtpPortraitMystery" class="portrait-mystery">
+                      <svg class="mystery-crest" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <circle cx="32" cy="22" r="10" stroke="currentColor" stroke-width="2" />
+                        <path d="M14 52C14 41.5 22 35 32 35C42 35 50 41.5 50 52" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      </svg>
+                      <span id="gtpMysteryLabel" class="mystery-title">Who is this player?</span>
+                      <span id="gtpPotentialPts" class="mystery-pts tabular-nums">100 pts available</span>
+                    </div>
+                    <img id="gtpPlayerImg" class="player-photo hidden" src="" alt="Revealed player portrait" referrerpolicy="no-referrer" />
+                  </div>
+                  <div class="player-identity">
+                    <h3 id="gtpPlayerTitle" class="player-name">Mystery Player</h3>
+                  </div>
+                </div>
+
+                <div class="controls-column">
+                  <div class="clues-grid">
+                    <div class="clue-card clue-span-2 is-revealed">
+                      <span class="clue-label">Country</span>
+                      <div class="clue-body">
+                        <img id="gtpFlagImg" class="flag-img" src="" alt="Flag" referrerpolicy="no-referrer" />
+                        <span id="gtpCountryText" class="clue-value">?</span>
+                      </div>
+                    </div>
+                    <div class="clue-card clue-span-2 is-revealed">
+                      <span class="clue-label">Position</span>
+                      <div class="clue-body"><span id="gtpPositionText" class="clue-value">?</span></div>
+                    </div>
+                    <div class="clue-card clue-span-2 is-revealed" id="gtpJerseyCard">
+                      <span class="clue-label">Jersey</span>
+                      <div class="clue-body"><span id="gtpJerseyText" class="clue-value jersey-badge-num tabular-nums">#?</span></div>
+                    </div>
+                    <div class="clue-card clue-span-3 is-locked" id="gtpLeagueCard">
+                      <span class="clue-label">League</span>
+                      <div id="gtpLeagueLocked" class="clue-locked-text">Hint 1 required</div>
+                      <div id="gtpLeagueRevealed" class="clue-body hidden">
+                        <div class="crest-frame"><img id="gtpLeagueLogo" class="crest-img" src="" alt="League logo" referrerpolicy="no-referrer" /></div>
+                        <span id="gtpLeagueText" class="clue-value"></span>
+                      </div>
+                    </div>
+                    <div class="clue-card clue-span-3 is-locked" id="gtpClubCard">
+                      <span class="clue-label">Club</span>
+                      <div id="gtpClubLocked" class="clue-locked-text">Hint 2 required</div>
+                      <div id="gtpClubRevealed" class="clue-body hidden">
+                        <div class="crest-frame"><img id="gtpClubLogo" class="crest-img" src="" alt="Club logo" referrerpolicy="no-referrer" /></div>
+                        <span id="gtpClubText" class="clue-value"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <form id="gtpGuessForm" class="guess-form" autocomplete="off">
+                    <div class="search-wrapper">
+                      <input type="text" id="gtpGuessInput" class="guess-input" placeholder="Type player name (e.g. M for Messi, Mbappe, Modric...)" autocomplete="off" spellcheck="false" />
+                      <div id="gtpSuggestions" class="suggestions-dropdown hidden" role="listbox"></div>
+                    </div>
+                    <button type="submit" id="gtpSubmitBtn" class="guess-submit-btn">Guess Player</button>
+                  </form>
+
+                  <div class="action-row">
+                    <button type="button" id="gtpHintBtn" class="secondary-btn">Reveal League Hint (-25 pts)</button>
+                    <button type="button" id="gtpSkipBtn" class="danger-btn">Skip Player</button>
+                    <button type="button" id="gtpNextBtn" class="primary-action-btn hidden">Next Player →</button>
+                  </div>
+
+                  <div id="gtpFeedback" class="feedback-banner hidden" role="status">
+                    <span id="gtpFeedbackIcon" class="feedback-icon"></span>
+                    <span id="gtpFeedbackText" class="feedback-text"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="gtpGameOver" class="game-over-card hidden">
+              <span class="gameover-kicker">Full Time</span>
+              <h3 class="gameover-title">Match Completed</h3>
+              <strong id="gtpFinalScore" class="gameover-score-num tabular-nums">0</strong>
+              <p id="gtpCoinsEarnedMsg" class="new-best-notice"></p>
+              <div class="gameover-stats-grid" id="gtpFinalStatsGrid"></div>
+              <div class="gameover-actions">
+                <button type="button" id="gtpPlayAgainBtn" class="primary-action-btn">Play Again</button>
+                <button type="button" class="secondary-btn" data-nav="home">Return Home</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alphabetical Player Directory inside Guess the Player -->
+          <div id="gtpBrowseArea" class="browser-view hidden">
+            <div class="browser-toolbar">
+              <div class="browser-filters">
+                <input type="search" id="dirSearchInput" class="browser-search-input" placeholder="Search 163 players by name, club, league, or country..." autocomplete="off" />
+                <select id="dirStatusSelect" class="round-select">
+                  <option value="all">All Eras</option>
+                  <option value="stars">Current Stars</option>
+                  <option value="icons">Icons Only</option>
+                </select>
+                <select id="dirLeagueSelect" class="round-select">
+                  <option value="all">All Leagues</option>
+                </select>
+              </div>
+              <div id="dirAlphabetBar" class="alphabet-bar"></div>
+            </div>
+            <div class="browser-results-meta">
+              <span id="dirMatchCount" class="tabular-nums">Showing 163 players</span>
+              <button type="button" id="dirResetBtn" class="text-link-btn hidden">Reset filters</button>
+            </div>
+            <div id="dirGrid" class="browser-grid"></div>
+          </div>
+        </div>
+
+        <!-- GAME B: FOOTBALL TIC-TAC-TOE -->
+        <div id="panel-tictactoe" class="game-module hidden">
+          <div class="subgame-toolbar">
+            <div class="mode-tabs">
+              <button type="button" id="tttSoloBtn" class="nav-tab is-active">Solo</button>
+              <button type="button" id="tttAiBtn" class="nav-tab">Vs AI</button>
+              <button type="button" id="ttt2PBtn" class="nav-tab">2P Local</button>
+              <button type="button" id="tttOnlineBtn" class="nav-tab">Online PvP</button>
+            </div>
+            <div class="subgame-controls">
+              <span id="tttTurnDisplay" class="status-inline">Solo · Fill all 9 cells</span>
+              <span id="tttTimerDisplay" class="mono-inline tabular-nums">02:00</span>
+              <span id="tttScoreDisplay" class="mono-inline accent tabular-nums">Score: 0</span>
+              <button type="button" id="tttNewGameBtn" class="primary-action-btn">New Board</button>
+            </div>
+          </div>
+
+          <div id="tttOnlineLobby" class="panel-card ttt-online-lobby hidden">
+            <div class="ttt-online-head">
+              <div>
+                <h3 class="panel-title">Online PvP Room</h3>
+                <p class="panel-desc">Play live turn-based Football Tic-Tac-Toe against another player via WebSocket.</p>
+              </div>
+              <div class="action-row">
+                <button type="button" id="tttQuickMatchBtn" class="primary-action-btn">Quick Match</button>
+                <button type="button" id="tttCreateRoomBtn" class="secondary-btn">Create Room</button>
+                <button type="button" id="tttLeaveRoomBtn" class="danger-btn hidden">Leave Room</button>
+              </div>
+            </div>
+            <div class="ttt-online-join-row">
+              <input type="text" id="tttRoomCodeInput" class="guess-input" placeholder="Enter room code (e.g. TTT-4821)" maxlength="12" />
+              <button type="button" id="tttJoinRoomBtn" class="secondary-btn">Join Room</button>
+            </div>
+            <div id="tttOnlineStatus" class="lobby-status">Create a room, click Quick Match, or join an open room below.</div>
+            <div id="tttOpenRoomsList" class="open-rooms-list"></div>
+          </div>
+
+          <div class="ttt-layout">
+            <div class="ttt-board-shell">
+              <div id="tttGrid" class="ttt-grid" role="grid" aria-label="Football Tic-Tac-Toe 3 by 3 board"></div>
+            </div>
+            <div class="ttt-side-info">
+              <div id="tttFeedback" class="feedback-banner hidden">
+                <span id="tttFeedbackIcon" class="feedback-icon"></span>
+                <span id="tttFeedbackText" class="feedback-text"></span>
+              </div>
+              <div id="tttResultBox" class="ttt-result-box hidden">
+                <h4 id="tttResultTitle">Board Complete!</h4>
+                <p id="tttResultText"></p>
+                <div class="action-row">
+                  <button type="button" id="tttPlayAgainBtn" class="primary-action-btn">Play Again</button>
+                  <button type="button" class="secondary-btn" data-nav="home">Home</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME C: GUESS FROM THE EYES -->
+        <div id="panel-eyes" class="game-module hidden">
+          <div class="subgame-toolbar">
+            <span id="eyesMeta" class="status-inline tabular-nums">Round 1 / 10 · Score: 0</span>
+            <button type="button" id="eyesRestartBtn" class="primary-action-btn">New Game</button>
+          </div>
+          <div id="eyesStage" class="eyes-stage">
+            <div class="eyes-frame-wrap">
+              <div id="eyesViewport" class="visor-viewport is-eyes crop-stage-1">
+                <div id="eyesCanvas" class="visor-canvas">
+                  <img id="eyesPlayerImg" class="visor-img" src="" alt="Mystery player eyes" referrerpolicy="no-referrer" />
+                </div>
+              </div>
+              <p id="eyesHintText" class="eyes-hint-text">Attempt 1 of 3 · Eye visor</p>
+              <div id="eyesClueChips" class="visor-clue-chips hidden"></div>
+            </div>
+            <form id="eyesForm" class="guess-form" autocomplete="off">
+              <div class="search-wrapper">
+                <input type="text" id="eyesInput" class="guess-input" placeholder="Guess the footballer from their eyes..." autocomplete="off" />
+                <div id="eyesSuggestions" class="suggestions-dropdown hidden"></div>
+              </div>
+              <button type="submit" id="eyesSubmitBtn" class="guess-submit-btn">Guess</button>
+            </form>
+            <div class="action-row">
+              <button type="button" id="eyesSkipBtn" class="danger-btn">Reveal &amp; Skip</button>
+              <button type="button" id="eyesNextBtn" class="primary-action-btn hidden">Next Player →</button>
+            </div>
+            <div id="eyesFeedback" class="feedback-banner hidden">
+              <span id="eyesFeedbackIcon" class="feedback-icon"></span>
+              <span id="eyesFeedbackText" class="feedback-text"></span>
+            </div>
+          </div>
+          <div id="eyesGameOver" class="game-over-card hidden">
+            <span class="gameover-kicker">Full Time</span>
+            <h3 class="gameover-title">Eyes Challenge Complete</h3>
+            <strong id="eyesFinalScore" class="gameover-score-num tabular-nums">0</strong>
+            <p id="eyesFinalMsg" class="new-best-notice"></p>
+            <div class="gameover-actions">
+              <button type="button" id="eyesPlayAgainBtn" class="primary-action-btn">Play Again</button>
+              <button type="button" class="secondary-btn" data-nav="home">Return Home</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME C2: GUESS THE PLAYER BY HAIR -->
+        <div id="panel-hair" class="game-module hidden">
+          <div class="subgame-toolbar">
+            <span id="hairMeta" class="status-inline tabular-nums">Round 1 / 10 · Score: 0</span>
+            <button type="button" id="hairRestartBtn" class="primary-action-btn">New Game</button>
+          </div>
+          <div id="hairStage" class="eyes-stage">
+            <div class="eyes-frame-wrap">
+              <div id="hairViewport" class="visor-viewport is-hair crop-stage-1">
+                <div id="hairCanvas" class="visor-canvas">
+                  <img id="hairPlayerImg" class="visor-img" src="" alt="Mystery player hairstyle" referrerpolicy="no-referrer" />
+                </div>
+              </div>
+              <p id="hairHintText" class="eyes-hint-text">Attempt 1 of 3 · Hairstyle crop</p>
+              <div id="hairClueChips" class="visor-clue-chips hidden"></div>
+            </div>
+            <form id="hairForm" class="guess-form" autocomplete="off">
+              <div class="search-wrapper">
+                <input type="text" id="hairInput" class="guess-input" placeholder="Guess the footballer from their hair..." autocomplete="off" />
+                <div id="hairSuggestions" class="suggestions-dropdown hidden"></div>
+              </div>
+              <button type="submit" id="hairSubmitBtn" class="guess-submit-btn">Guess</button>
+            </form>
+            <div class="action-row">
+              <button type="button" id="hairSkipBtn" class="danger-btn">Reveal &amp; Skip</button>
+              <button type="button" id="hairNextBtn" class="primary-action-btn hidden">Next Player →</button>
+            </div>
+            <div id="hairFeedback" class="feedback-banner hidden">
+              <span id="hairFeedbackIcon" class="feedback-icon"></span>
+              <span id="hairFeedbackText" class="feedback-text"></span>
+            </div>
+          </div>
+          <div id="hairGameOver" class="game-over-card hidden">
+            <span class="gameover-kicker">Full Time</span>
+            <h3 class="gameover-title">Hair Challenge Complete</h3>
+            <strong id="hairFinalScore" class="gameover-score-num tabular-nums">0</strong>
+            <p id="hairFinalMsg" class="new-best-notice"></p>
+            <div class="gameover-actions">
+              <button type="button" id="hairPlayAgainBtn" class="primary-action-btn">Play Again</button>
+              <button type="button" class="secondary-btn" data-nav="home">Return Home</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME D: WHO IS BETTER? -->
+        <div id="panel-better" class="game-module hidden">
+          <div class="subgame-toolbar">
+            <span id="betterMeta" class="status-inline tabular-nums">Round 1 / 12 · Score: 0 · Streak: 0</span>
+            <button type="button" id="betterRestartBtn" class="primary-action-btn">New Game</button>
+          </div>
+          <div id="betterStage" class="better-stage">
+            <p class="better-prompt">Which player has the higher overall rating?</p>
+            <div class="better-duel-grid">
+              <button type="button" id="betterLeftBtn" class="better-card-btn"></button>
+              <div class="better-vs">VS</div>
+              <button type="button" id="betterRightBtn" class="better-card-btn"></button>
+            </div>
+            <div id="betterFeedback" class="feedback-banner hidden">
+              <span id="betterFeedbackIcon" class="feedback-icon"></span>
+              <span id="betterFeedbackText" class="feedback-text"></span>
+            </div>
+            <div class="action-row" style="justify-content:center;">
+              <button type="button" id="betterNextBtn" class="primary-action-btn hidden">Next Matchup →</button>
+            </div>
+          </div>
+          <div id="betterGameOver" class="game-over-card hidden">
+            <span class="gameover-kicker">Full Time</span>
+            <h3 class="gameover-title">Who Is Better Complete</h3>
+            <strong id="betterFinalScore" class="gameover-score-num tabular-nums">0</strong>
+            <p id="betterFinalMsg" class="new-best-notice"></p>
+            <div class="gameover-actions">
+              <button type="button" id="betterPlayAgainBtn" class="primary-action-btn">Play Again</button>
+              <button type="button" class="secondary-btn" data-nav="home">Return Home</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME E/F/G: TRIVIA ARENA (GUESS THE CLUB, GUESS THE COUNTRY, CAREER QUIZ) -->
+        <div id="panel-trivia" class="game-module hidden">
+          <div class="subgame-toolbar">
+            <div class="subgame-controls">
+              <select id="triviaDifficultySelect" class="round-select" aria-label="Difficulty level">
+                <option value="easy" selected>Standard (4 Choices)</option>
+                <option value="hard">Pro (Type Answer)</option>
+              </select>
+              <span id="triviaMeta" class="status-inline tabular-nums">Question 1 / 10 · Score: 0</span>
+            </div>
+            <button type="button" id="triviaRestartBtn" class="primary-action-btn">Restart</button>
+          </div>
+          <div id="triviaStage" class="trivia-stage">
+            <div id="triviaVisualBox" class="trivia-visual-box"></div>
+            <h3 id="triviaQuestionText" class="trivia-question">Question</h3>
+            <div id="triviaOptionsGrid" class="trivia-options-grid"></div>
+            <form id="triviaHardForm" class="guess-form hidden" autocomplete="off">
+              <input type="text" id="triviaHardInput" class="guess-input" placeholder="Type your answer..." autocomplete="off" />
+              <button type="submit" class="guess-submit-btn">Submit</button>
+            </form>
+            <div id="triviaFeedback" class="feedback-banner hidden">
+              <span id="triviaFeedbackIcon" class="feedback-icon"></span>
+              <span id="triviaFeedbackText" class="feedback-text"></span>
+            </div>
+            <div class="action-row" style="justify-content:center;">
+              <button type="button" id="triviaNextBtn" class="primary-action-btn hidden">Next Question →</button>
+            </div>
+          </div>
+          <div id="triviaGameOver" class="game-over-card hidden">
+            <span class="gameover-kicker">Full Time</span>
+            <h3 id="triviaOverTitle" class="gameover-title">Quiz Complete</h3>
+            <strong id="triviaFinalScore" class="gameover-score-num tabular-nums">0</strong>
+            <p id="triviaFinalMsg" class="new-best-notice"></p>
+            <div class="gameover-actions">
+              <button type="button" id="triviaPlayAgainBtn" class="primary-action-btn">Play Again</button>
+              <button type="button" class="secondary-btn" data-nav="home">Return Home</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 3: FOOTBALL PACK OPENING
+         ================================================================ -->
+    <section id="view-packs" class="page-view hidden">
+      <div class="view-header-bar">
+        <div>
+          <h1 class="view-title">Pack Store</h1>
+          <p class="view-subtitle">Open football packs to grow your collection and upgrade your Starting 11.</p>
+        </div>
+        <div class="subgame-controls">
+          <button type="button" class="secondary-btn" data-nav="inventory">Go to Inventory</button>
+          <button type="button" class="secondary-btn" data-nav="home">← Home</button>
+        </div>
+      </div>
+
+      <div id="packStoreGrid" class="packs-grid"></div>
+
+      <!-- Pack Opening Reveal Stage -->
+      <div id="packOpenStage" class="pack-open-stage hidden">
+        <div id="packAnimationBox" class="pack-animation-box">
+          <div id="animatedPackVisual" class="animated-pack-visual"></div>
+          <p id="packOpeningStatus" class="pack-opening-status">Opening pack...</p>
+        </div>
+
+        <div id="packRevealResults" class="hidden">
+          <div class="panel-head">
+            <div>
+              <h2 id="packRevealHeading" class="panel-title">Pack Opened!</h2>
+              <p id="packRevealSubheading" class="panel-desc">All cards have been added to your inventory.</p>
+            </div>
+            <div class="action-row">
+              <button type="button" id="revealNextCardBtn" class="primary-action-btn">Reveal Next Card</button>
+              <button type="button" id="revealAllCardsBtn" class="secondary-btn">Reveal All</button>
+              <button type="button" id="closePackStageBtn" class="secondary-btn hidden">Back to Packs</button>
+            </div>
+          </div>
+          <div id="packRevealGrid" class="cards-collection-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 4: INVENTORY & STARTING 11 LINEUP BUILDER
+         ================================================================ -->
+    <section id="view-inventory" class="page-view hidden">
+      <div class="view-header-bar">
+        <div>
+          <h1 class="view-title">Club Inventory &amp; Starting 11</h1>
+          <p id="invProgressSubtitle" class="view-subtitle">0 / 163 unique players collected</p>
+        </div>
+        <div class="subgame-controls">
+          <button type="button" id="compareLineupBtn" class="primary-action-btn">Compare Lineups</button>
+          <button type="button" class="secondary-btn" data-nav="home">← Home</button>
+        </div>
+      </div>
+
+      <!-- Starting 11 Squad Builder -->
+      <section class="panel-card lineup-panel">
+        <div class="lineup-header">
+          <div>
+            <h2 class="panel-title">Starting 11 Lineup</h2>
+            <p class="panel-desc">Select 11 players from your inventory below. Team Power = Sum of 11 ratings / 11.</p>
+          </div>
+          <div class="team-power-readout">
+            <div class="power-metric">
+              <span>Total Power</span>
+              <strong id="lineupTotalPower" class="tabular-nums">0</strong>
+            </div>
+            <div class="power-metric is-avg">
+              <span>Average Power</span>
+              <strong id="lineupAvgPower" class="accent tabular-nums">0.0</strong>
+            </div>
+          </div>
+        </div>
+        <div id="lineupSlotsGrid" class="lineup-slots-grid"></div>
+      </section>
+
+      <!-- Inventory Filters -->
+      <section class="panel-card">
+        <div class="inventory-filters-grid">
+          <input type="search" id="invSearchInput" class="browser-search-input" placeholder="Search collected players..." autocomplete="off" />
+          <select id="invRaritySelect" class="round-select">
+            <option value="all">All Rarities</option>
+            <option value="Common">Common</option>
+            <option value="Rare">Rare</option>
+            <option value="Epic">Epic</option>
+            <option value="Legendary">Legendary</option>
+            <option value="Icon">Icon</option>
+          </select>
+          <select id="invPositionSelect" class="round-select">
+            <option value="all">All Positions</option>
+          </select>
+          <select id="invCountrySelect" class="round-select">
+            <option value="all">All Countries</option>
+          </select>
+          <select id="invLeagueSelect" class="round-select">
+            <option value="all">All Leagues</option>
+          </select>
+          <select id="invClubSelect" class="round-select">
+            <option value="all">All Clubs</option>
+          </select>
+          <select id="invSortSelect" class="round-select">
+            <option value="power-desc">Sort: Highest Power</option>
+            <option value="power-asc">Sort: Lowest Power</option>
+            <option value="name-asc">Sort: Name A–Z</option>
+            <option value="dups-desc">Sort: Most Duplicates</option>
+          </select>
+        </div>
+        <div class="browser-results-meta" style="margin-top:10px;">
+          <span id="invShowingCount" class="tabular-nums">Showing 0 cards</span>
+          <button type="button" id="invResetFiltersBtn" class="text-link-btn hidden">Reset filters</button>
+        </div>
+      </section>
+
+      <div id="inventoryCardsGrid" class="cards-collection-grid"></div>
+      <div id="inventoryEmptyState" class="browser-empty hidden">
+        <p>No collected cards match these filters. Open packs to add players!</p>
+        <button type="button" class="primary-action-btn" data-nav="packs">Open Packs</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 5: FOOTBALL BIDDING AUCTION ($50 BUDGET, 5 ROUNDS)
+         ================================================================ -->
+    <section id="view-auction" class="page-view hidden">
+      <div class="view-header-bar">
+        <div>
+          <h1 class="view-title">Football Bidding Auction</h1>
+          <p class="view-subtitle">$50 budget each · 5 rounds · Build a 5-player squad with the highest average power.</p>
+        </div>
+        <button type="button" class="secondary-btn" data-nav="home">← Home</button>
+      </div>
+
+      <!-- Auction Mode Setup / Lobby -->
+      <div id="auctionSetupPanel" class="panel-card">
+        <div class="auction-modes-grid">
+          <div class="auction-mode-card">
+            <h3>Single Player vs AI</h3>
+            <p>Compete against an intelligent AI rival manager across 5 live bidding rounds.</p>
+            <button type="button" id="startAiAuctionBtn" class="primary-action-btn">Start AI Auction</button>
+          </div>
+          <div class="auction-mode-card">
+            <h3>2 Players (Same Device)</h3>
+            <p>Pass-and-play local auction with Player 1 and Player 2 taking alternating turns.</p>
+            <div class="local-names-row">
+              <input type="text" id="p1NameInput" class="guess-input" value="Player 1" placeholder="Player 1 name" maxlength="18" />
+              <input type="text" id="p2NameInput" class="guess-input" value="Player 2" placeholder="Player 2 name" maxlength="18" />
+            </div>
+            <button type="button" id="startLocalAuctionBtn" class="primary-action-btn">Start 2P Local Auction</button>
+          </div>
+          <div class="auction-mode-card">
+            <h3>Online Room Lobby</h3>
+            <p>Create or join a live WebSocket room to bid head-to-head against a friend.</p>
+            <div class="online-lobby-controls">
+              <div class="action-row">
+                <button type="button" id="aucQuickMatchBtn" class="primary-action-btn">Quick Match</button>
+                <button type="button" id="createRoomBtn" class="secondary-btn">Create Room</button>
+              </div>
+              <div class="join-room-row">
+                <input type="text" id="joinRoomInput" class="guess-input" placeholder="Room code (e.g. AUC-4821)" maxlength="12" />
+                <button type="button" id="joinRoomBtn" class="secondary-btn">Join</button>
+              </div>
+              <div id="onlineLobbyStatus" class="lobby-status hidden"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Auction Arena -->
+      <div id="auctionArena" class="hidden">
+        <div class="subgame-toolbar">
+          <span id="aucModeBadge" class="status-inline">Live Bidding Auction</span>
+          <button type="button" id="aucLeaveBtn" class="danger-btn">Leave Auction</button>
+        </div>
+        <div class="auction-hud">
+          <div class="auction-manager-box" id="aucP1Box">
+            <div class="manager-head">
+              <strong id="aucP1Name">Player 1</strong>
+              <span id="aucP1TurnBadge" class="turn-indicator hidden">YOUR TURN</span>
+            </div>
+            <div class="manager-stats">
+              <span class="tabular-nums">Budget: <strong id="aucP1Budget" class="accent">$50</strong></span>
+              <span class="tabular-nums">Squad: <strong id="aucP1Count">0 / 5</strong></span>
+            </div>
+          </div>
+
+          <div class="auction-center-status">
+            <span id="aucRoundLabel" class="gameover-kicker tabular-nums">Round 1 / 5</span>
+            <div id="aucCurrentBidDisplay" class="auc-bid-big tabular-nums">$0</div>
+            <span id="aucLeaderLabel" class="auc-leader-sub">Place opening bid</span>
+            <span id="aucTurnTimer" class="mono-inline tabular-nums">15s</span>
+          </div>
+
+          <div class="auction-manager-box" id="aucP2Box">
+            <div class="manager-head">
+              <strong id="aucP2Name">AI Rival</strong>
+              <span id="aucP2TurnBadge" class="turn-indicator hidden">YOUR TURN</span>
+            </div>
+            <div class="manager-stats">
+              <span class="tabular-nums">Budget: <strong id="aucP2Budget" class="accent">$50</strong></span>
+              <span class="tabular-nums">Squad: <strong id="aucP2Count">0 / 5</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="auction-stage-grid">
+          <div class="auction-card-spotlight">
+            <div id="aucFeaturedCardHost"></div>
+            <div id="aucBidControls" class="auc-bid-controls">
+              <div id="aucOpeningBids" class="auc-btn-row">
+                <button type="button" class="primary-action-btn auc-open-btn" data-bid="1">Open $1</button>
+                <button type="button" class="primary-action-btn auc-open-btn" data-bid="3">Open $3</button>
+                <button type="button" class="primary-action-btn auc-open-btn" data-bid="5">Open $5</button>
+                <button type="button" class="primary-action-btn auc-open-btn" data-bid="8">Open $8</button>
+              </div>
+              <div id="aucReplyBids" class="auc-btn-row hidden">
+                <button type="button" id="aucRaiseBtn" class="primary-action-btn">Raise +$2</button>
+                <button type="button" id="aucPassBtn" class="danger-btn">Pass</button>
+              </div>
+              <p id="aucConstraintNote" class="auc-note"></p>
+            </div>
+            <div id="aucRoundResultRow" class="hidden" style="margin-top:10px;">
+              <button type="button" id="aucNextRoundBtn" class="primary-action-btn">Next Auction Round →</button>
+            </div>
+          </div>
+
+          <div class="auction-sidebar">
+            <div class="panel-card">
+              <h3 class="panel-title">Bid History</h3>
+              <div id="aucBidHistory" class="bid-history-list"></div>
+            </div>
+            <div class="panel-card">
+              <h3 class="panel-title">Drafted Squads</h3>
+              <div class="auc-squads-split">
+                <div>
+                  <h4 id="aucP1SquadTitle" class="squad-col-title">Player 1 (0/5)</h4>
+                  <ul id="aucP1SquadList" class="auc-squad-list"></ul>
+                </div>
+                <div>
+                  <h4 id="aucP2SquadTitle" class="squad-col-title">Player 2 (0/5)</h4>
+                  <ul id="aucP2SquadList" class="auc-squad-list"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auction Final Comparison Screen -->
+      <div id="auctionResultScreen" class="game-over-card hidden">
+        <span class="gameover-kicker">Auction Complete</span>
+        <h2 id="aucWinnerHeading" class="gameover-title">Winner!</h2>
+        <p id="aucWinnerSub" class="new-best-notice"></p>
+        <div id="aucFinalSquadsGrid" class="auc-final-squads"></div>
+        <div class="gameover-actions">
+          <button type="button" id="aucPlayAgainBtn" class="primary-action-btn">New Auction</button>
+          <button type="button" class="secondary-btn" data-nav="home">Return Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 6: LEADERBOARD
+         ================================================================ -->
+    <section id="view-leaderboard" class="page-view hidden">
+      <div class="view-header-bar">
+        <div>
+          <h1 class="view-title">Global &amp; Club Leaderboard</h1>
+          <p class="view-subtitle">Your local scores compared against ranked club managers.</p>
+        </div>
+        <button type="button" class="secondary-btn" data-nav="home">← Home</button>
+      </div>
+
+      <div class="mode-tabs" id="leaderboardTabs">
+        <button type="button" class="nav-tab is-active" data-lb="overall">Overall</button>
+        <button type="button" class="nav-tab" data-lb="auction">Auction</button>
+        <button type="button" class="nav-tab" data-lb="guessing">Guessing Games</button>
+        <button type="button" class="nav-tab" data-lb="tictactoe">Tic-Tac-Toe</button>
+      </div>
+
+      <div class="panel-card table-scroll-wrap">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Manager</th>
+              <th>Points</th>
+              <th>Auction Wins</th>
+              <th>Best Team Power</th>
+              <th>Games Played</th>
+              <th>Win %</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 7: USER PROFILE & ACHIEVEMENTS
+         ================================================================ -->
+    <section id="view-profile" class="page-view hidden">
+      <div class="view-header-bar">
+        <div>
+          <h1 class="view-title">Manager Profile</h1>
+          <p class="view-subtitle">Customize your identity, track career stats, and inspect match history.</p>
+        </div>
+        <button type="button" class="secondary-btn" data-nav="home">← Home</button>
+      </div>
+
+      <div class="panel-card auth-profile-card">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Account &amp; Cloud Sync</h2>
+            <p id="profileAuthStatus" class="panel-desc">Playing locally as Guest. Sign in with Google to sync your squad, coins, and leaderboard rank.</p>
+          </div>
+          <div class="action-row">
+            <button type="button" id="profileLoginBtn" class="primary-action-btn">Sign In with Google</button>
+            <button type="button" id="profileLogoutBtn" class="danger-btn hidden">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-two-col">
+        <div class="panel-card">
+          <h2 class="panel-title">Identity &amp; Avatar</h2>
+          <form id="profileForm" class="profile-form" autocomplete="off">
+            <label class="field-label" for="profileUsernameInput">Username</label>
+            <div class="guess-form">
+              <input type="text" id="profileUsernameInput" class="guess-input" maxlength="20" required />
+              <button type="submit" class="primary-action-btn">Save</button>
+            </div>
+            <label class="field-label" style="margin-top:12px;">Select Avatar</label>
+            <div id="avatarPickerGrid" class="avatar-picker-grid"></div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="panel-title">Career Statistics</h2>
+          <div id="profileStatsGrid" class="gameover-stats-grid" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2 class="panel-title">Achievements</h2>
+        <div id="profileAchievementsGrid" class="achievements-grid" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="panel-card">
+        <h2 class="panel-title">Recent Match History</h2>
+        <div id="profileHistoryList" class="compact-list" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 8: SETTINGS
+         ================================================================ -->
+    <section id="view-settings" class="page-view hidden">
+      <div class="view-header-bar">
+        <div>
+          <h1 class="view-title">Settings</h1>
+          <p class="view-subtitle">Audio preferences and local saved data controls.</p>
+        </div>
+        <button type="button" class="secondary-btn" data-nav="home">← Home</button>
+      </div>
+
+      <div class="panel-card settings-list">
+        <div class="setting-row">
+          <div>
+            <strong>Sound Effects</strong>
+            <p class="panel-desc">Synthesized audio feedback for pack reveals, bids, goals, and guesses.</p>
+          </div>
+          <button type="button" id="settingsSoundBtn" class="secondary-btn">Sound: On</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Reset Progress</strong>
+            <p class="panel-desc">Clears your coins, inventory, Starting 11, scores, achievements, and match history.</p>
+          </div>
+          <button type="button" id="openResetModalBtn" class="danger-btn">Reset Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Football Ultimate</span>
+      <span aria-hidden="true">·</span>
+      <span>163 Real Players &amp; Icons</span>
+    </footer>
+  </div>
+
+  <!-- MODAL: PACK CARD PREVIEW -->
+  <div id="packPreviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="packPreviewTitle">
+    <div class="modal-box pack-preview-modal">
+      <button type="button" id="closePackPreviewBtn" class="modal-close-btn" aria-label="Close pack preview">✕</button>
+      <div class="pack-preview-header">
+        <div>
+          <h2 id="packPreviewTitle" class="modal-title">Pack Card Preview</h2>
+          <p id="packPreviewSubtitle" class="panel-desc"></p>
+        </div>
+        <button type="button" id="packPreviewOpenBtn" class="primary-action-btn">Open Pack</button>
+      </div>
+      <div id="packPreviewOdds" class="pack-preview-odds"></div>
+      <div id="packPreviewRarityTabs" class="mode-tabs" style="margin-bottom:12px;"></div>
+      <div id="packPreviewGrid" class="cards-collection-grid pack-preview-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PLAYER CARD DETAILS -->
+  <div id="cardDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalPlayerTitle">
+    <div class="modal-box card-detail-modal">
+      <button type="button" id="closeCardModalBtn" class="modal-close-btn" aria-label="Close modal">✕</button>
+      <div class="card-detail-layout">
+        <div id="modalCardHost"></div>
+        <div class="card-detail-info">
+          <h2 id="modalPlayerTitle" class="modal-title">Player</h2>
+          <p id="modalPlayerMeta" class="bio-meta"></p>
+          <div id="modalClubsPlayed" class="modal-clubs-row"></div>
+          <div class="action-row" style="margin-top:12px;">
+            <button type="button" id="modalToggleLineupBtn" class="primary-action-btn">Add to Starting 11</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LINEUP COMPARISON -->
+  <div id="compareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal-box compare-modal">
+      <button type="button" id="closeCompareModalBtn" class="modal-close-btn" aria-label="Close modal">✕</button>
+      <h2 id="compareTitle" class="modal-title">Starting 11 Comparison</h2>
+      <div class="compare-controls">
+        <label for="compareOpponentSelect">Compare against:</label>
+        <select id="compareOpponentSelect" class="round-select"></select>
+      </div>
+      <div id="compareResultContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: TIC-TAC-TOE CELL PLAYER PICKER -->
+  <div id="tttPickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tttPickerTitle">
+    <div class="modal-box ttt-picker-modal">
+      <button type="button" id="closeTttPickerBtn" class="modal-close-btn" aria-label="Close picker">✕</button>
+      <h2 id="tttPickerTitle" class="modal-title">Select Player</h2>
+      <p id="tttPickerCriteria" class="panel-desc"></p>
+      <input type="text" id="tttPickerInput" class="guess-input" placeholder="Search player name..." autocomplete="off" />
+      <div id="tttPickerList" class="ttt-picker-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ACCOUNT LOGIN / CLOUD SYNC -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-box reset-modal">
+      <button type="button" id="closeAuthModalBtn" class="modal-close-btn" aria-label="Close login modal">✕</button>
+      <h2 id="authModalTitle" class="modal-title">Player Account</h2>
+      <p id="authModalStatus" class="panel-desc" style="margin-top:6px;">Sign in with Google to save your Starting 11, coins, packs, and leaderboard rank across devices.</p>
+      <div class="action-row" style="justify-content:flex-end; margin-top:16px;">
+        <button type="button" id="authGoogleLoginBtn" class="primary-action-btn">Continue with Google</button>
+        <button type="button" id="authLogoutBtn" class="danger-btn hidden">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM RESET -->
+  <div id="resetConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box reset-modal">
+      <h2 id="resetModalTitle" class="modal-title">Reset All Progress?</h2>
+      <p class="panel-desc">This will permanently delete your coins, collected cards, Starting 11 lineup, high scores, and achievements.</p>
+      <div class="action-row" style="justify-content:flex-end; margin-top:14px;">
+        <button type="button" id="cancelResetBtn" class="secondary-btn">Cancel</button>
+        <button type="button" id="confirmResetBtn" class="danger-btn">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

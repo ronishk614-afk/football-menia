@@ -1,0 +1,8 @@
+{
+  "name": "Football Ultimate",
+  "description": "Collect 450 real football player cards, open packs, build your Starting 11, compete on the live multi-account leaderboard, and challenge friends 1v1 across 9 football games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
